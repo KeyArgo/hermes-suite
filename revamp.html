@@ -3,70 +3,166 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>REVamp — Winamp-Style Music, Audiobook &amp; Radio Player for Hermes Desktop</title>
-<meta name="description" content="Play local audio libraries, audiobooks, and internet radio right inside Hermes Desktop with MilkDrop visualizer, classic .wsz skins, playlists, synchronized lyrics, and Music Studio library playback."/>
+<meta name="description" content="Classic Winamp inside Hermes Desktop — local music, audiobooks, internet radio, .wsz skins, and MilkDrop. Full classic Winamp skin support (Skin Museum), synced lyrics, agent DJ controls, and direct playback of your Music Studio library."/>
+<meta property="og:title" content="REVamp — Winamp-Style Music, Audiobook &amp; Radio Player for Hermes Desktop"/>
+<meta property="og:description" content="Classic Winamp inside Hermes Desktop — local music, audiobooks, internet radio, .wsz skins, and MilkDrop."/>
+<meta property="og:image" content="https://keyargo.github.io/hermes-suite/banners/revamp-banner.png"/>
 <link rel="stylesheet" href="styles.css"/>
+<style>:root { --accent: #8ef7c8; }</style>
 </head><body>
 <header class="nav"><div class="wrap inner">
-  <a class="brand" href="index.html">InovinLabs <span>Hermes Suite</span></a>
-  <nav class="links"><a href="index.html" class="">Suite</a><a href="omniscience.html" class="">Omniscience</a><a href="revamp.html" class="active">REVamp</a><a href="aura.html" class="">Aura</a><a href="music-studio.html" class="">Music Studio</a><a href="hail-hermes.html" class="">Hail Hermes</a><a href="game-center.html" class="">Game Center</a></nav>
+  <a class="brand" href="index.html"><span class="brand-dot"></span>InovinLabs <span>Hermes Suite</span></a>
+  <nav class="links"><a href="index.html" class="">All 6</a><a href="omniscience.html" class="">Omniscience</a><a href="revamp.html" class="active">REVamp</a><a href="aura.html" class="">Aura</a><a href="music-studio.html" class="">Music Studio</a><a href="hail-hermes.html" class="">Hail Hermes</a><a href="game-center.html" class="">Game Center</a></nav>
 </div></header>
 <main class="wrap">
   <section class="hero">
-    <span class="eyebrow">Official Hermes Plugin Catalog · Desktop Media</span>
+    <span class="eyebrow">● Official Nous Catalog · Desktop Media · 1,071+ tests</span>
     <h1>REVamp</h1>
-    <p class="lead">Play local audio libraries, audiobooks, and internet radio right inside Hermes Desktop with MilkDrop visualizer, classic .wsz skins, playlists, synchronized lyrics, and Music Studio library playback.</p>
-    <div class="install-box">
-      <code>hermes plugins install revamp</code>
-      <button class="btn primary" onclick="copyCmd(this, 'hermes plugins install revamp')">Copy</button>
-      <a class="btn" href="https://github.com/KeyArgo/hermes-revamp" target="_blank" rel="noopener">GitHub Repo</a>
+    <p class="lead">Classic Winamp inside Hermes Desktop — local music, audiobooks, internet radio, .wsz skins, and MilkDrop.</p>
+    <div class="install-panel">
+      <div class="cmd-row">
+        <code>hermes plugins install revamp</code>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn primary" onclick="copyCmd(this, 'hermes plugins install revamp')">Copy install command</button>
+          <a class="btn" href="https://hermes-agent.nousresearch.com/marketplace/revamp" target="_blank" rel="noopener">Hermes Marketplace ↗</a>
+          <a class="btn" href="https://github.com/KeyArgo/hermes-revamp" target="_blank" rel="noopener">View on GitHub ★</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <img class="hero-shot" src="banners/revamp-banner.png" alt="REVamp screenshot"/>
+  <img class="hero-shot" src="banners/revamp-banner.png" alt="REVamp banner"/>
 
   <section class="two-col">
     <div class="panel">
-      <h3>What it does</h3>
-      <ul><li>Classic Winamp layout with .wsz skin support, playlists, and synchronized lyrics</li><li>MilkDrop visualizer and live agent-activity ticker inside Hermes Desktop</li><li>Scans local music folders and plays Music Studio takes directly</li><li>Full agent tool control: revamp_player, revamp_library, revamp_playlist, revamp_radio</li></ul>
+      <h3>Why it exists</h3>
+      <p style="color:var(--ink-muted);margin:0">Coding alongside an AI agent usually means juggling bloated web players, subscriptions, and browser tabs that your agent cannot see or control.</p>
     </div>
     <div class="panel">
-      <h3>Privacy &amp; trust</h3>
-      <p style="color:var(--ink-muted);margin:0 0 12px">Runs a token-protected loopback API on 127.0.0.1. No accounts, no telemetry, no stored passwords.</p>
-      <p style="margin:0"><strong>Verification:</strong> 1,071+ tests<br/><strong>Telemetry:</strong> None (local playback, optional Radio Browser / lyrics)</p>
+      <h3>How REVamp solves it</h3>
+      <p style="color:var(--ink-muted);margin:0">REVamp brings a fast, local Winamp-style player right into Hermes Desktop with real .wsz skins, MilkDrop visuals, audiobooks, Radio Browser stations, and agent tools so Hermes can queue tracks or play your own Music Studio renders.</p>
     </div>
   </section>
 
-  <h2 class="section-title">More from the InovinLabs Hermes Suite</h2>
-  <section class="grid"><div class="panel">
-  <h3><a href="omniscience.html">Omniscience</a></h3>
-  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">Local LLM tracing, agent observability, and live execution graph for Hermes Agent.</p>
-  <code style="font-size:0.8rem">hermes plugins install omniscience</code>
-</div><div class="panel">
-  <h3><a href="aura.html">Aura</a></h3>
-  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">YouTube video player, direct MP4/WebM film pane, internet radio, and MilkDrop / Butterchurn visualizer.</p>
-  <code style="font-size:0.8rem">hermes plugins install aura</code>
-</div><div class="panel">
-  <h3><a href="music-studio.html">Music Studio</a></h3>
-  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">AI music generator and songwriting studio for Hermes Agent (text-to-music).</p>
-  <code style="font-size:0.8rem">hermes plugins install hermes-music-studio</code>
-</div><div class="panel">
-  <h3><a href="hail-hermes.html">Hail Hermes</a></h3>
-  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">Push-to-talk voice assistant (STT &amp; TTS) for Hermes Desktop and Wear OS smartwatches.</p>
-  <code style="font-size:0.8rem">hermes plugins install hail-hermes</code>
-</div><div class="panel">
-  <h3><a href="game-center.html">Game Center</a></h3>
-  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">Playable board and card games inside Hermes Desktop with a rules engine and referee.</p>
-  <code style="font-size:0.8rem">hermes plugins install hermes-gameshelf</code>
-</div></section>
+  <section class="two-col">
+    <div class="panel">
+      <h3>Key capabilities</h3>
+      <ul><li>Classic Winamp layout with .wsz skin loading from the Skin Museum and custom playlists</li><li>Local MP3/FLAC music libraries, audiobook resume, internet radio, and synchronized lyrics</li><li>MilkDrop visualizer plus a live credential-masked agent-activity ticker</li><li>Directly reads your Music Studio library so newly rendered tracks play in one click</li><li>Agent tools: revamp_player, revamp_library, revamp_playlist, revamp_radio</li></ul>
+    </div>
+    <div class="panel">
+      <h3>Privacy &amp; verification</h3>
+      <p style="color:var(--ink-muted);margin:0 0 14px">Serves a token-protected loopback API on 127.0.0.1. No accounts, no telemetry, and no stored passwords.</p>
+      <p style="margin:0;color:var(--ink-muted)">
+        <strong style="color:var(--ink)">Verification:</strong> 1,071+ tests<br/>
+        <strong style="color:var(--ink)">Platforms:</strong> Windows · macOS · Linux<br/>
+        <strong style="color:var(--ink)">Telemetry:</strong> None (local playback; opt-in Radio Browser / lyrics)
+      </p>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <div class="section-kicker">Inside REVamp</div>
+    <h2 class="section-title">Real product screenshots</h2>
+  </div>
+  <section class="shot-grid"><img src="https://raw.githubusercontent.com/KeyArgo/hermes-revamp/ba151786747978995799017316992def3fa96fe8/assets/screenshots/full-player.png" alt="REVamp screenshot" loading="lazy"/></section>
+
+  <div class="section-head">
+    <div class="section-kicker">InovinLabs Hermes Suite</div>
+    <h2 class="section-title">More official-catalog plugins from InovinLabs</h2>
+  </div>
+  <section class="grid"><article class="card" style="--card-accent:#67d4ff">
+  <a href="omniscience.html"><img class="thumb" src="banners/omniscience-banner.png" alt="Omniscience banner" loading="lazy"/></a>
+  <div class="body">
+    <div class="card-top">
+      <h2><a href="omniscience.html">Omniscience</a></h2>
+      <span class="badge">Observability &amp; Replay</span>
+    </div>
+    <p>Watch your Hermes agent live on an execution map, then scrub back to the exact step where a run broke.</p>
+    <div class="cmd-bar">
+      <code>hermes plugins install omniscience</code>
+      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install omniscience')">Copy</button>
+    </div>
+  </div>
+</article><article class="card" style="--card-accent:#ffb347">
+  <a href="aura.html"><img class="thumb" src="banners/aura-banner.png" alt="Aura banner" loading="lazy"/></a>
+  <div class="body">
+    <div class="card-top">
+      <h2><a href="aura.html">Aura</a></h2>
+      <span class="badge">Film &amp; Visualizer</span>
+    </div>
+    <p>Dock a film, lecture, or playlist beside your work — or let 140 MilkDrop WebGL presets breathe with your speakers.</p>
+    <div class="cmd-bar">
+      <code>hermes plugins install aura</code>
+      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install aura')">Copy</button>
+    </div>
+  </div>
+</article><article class="card" style="--card-accent:#ff66d9">
+  <a href="music-studio.html"><img class="thumb" src="banners/music-studio-banner.png" alt="Music Studio banner" loading="lazy"/></a>
+  <div class="body">
+    <div class="card-top">
+      <h2><a href="music-studio.html">Music Studio</a></h2>
+      <span class="badge">Creative Studio</span>
+    </div>
+    <p>Describe a song. Hermes drafts lyrics and style with you, renders on your own hardware, and checks the take.</p>
+    <div class="cmd-bar">
+      <code>hermes plugins install hermes-music-studio</code>
+      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install hermes-music-studio')">Copy</button>
+    </div>
+  </div>
+</article><article class="card" style="--card-accent:#ff7a59">
+  <a href="hail-hermes.html"><img class="thumb" src="banners/hail-hermes-banner.png" alt="Hail Hermes banner" loading="lazy"/></a>
+  <div class="body">
+    <div class="card-top">
+      <h2><a href="hail-hermes.html">Hail Hermes</a></h2>
+      <span class="badge">Voice &amp; Watch</span>
+    </div>
+    <p>Talk to your Hermes agent out loud — in the Desktop voice panel, or from a Wear OS watch paired in 4 digits.</p>
+    <div class="cmd-bar">
+      <code>hermes plugins install hail-hermes</code>
+      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install hail-hermes')">Copy</button>
+    </div>
+  </div>
+</article><article class="card" style="--card-accent:#5ff0d0">
+  <a href="game-center.html"><img class="thumb" src="banners/game-center-banner.png" alt="Game Center banner" loading="lazy"/></a>
+  <div class="body">
+    <div class="card-top">
+      <h2><a href="game-center.html">Game Center</a></h2>
+      <span class="badge">Games &amp; Arena</span>
+    </div>
+    <p>Eleven real board and card games inside Hermes Desktop — each with its own rules engine and referee.</p>
+    <div class="cmd-bar">
+      <code>hermes plugins install hermes-gameshelf</code>
+      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install hermes-gameshelf')">Copy</button>
+    </div>
+  </div>
+</article></section>
 </main>
-<footer class="wrap"><a href="index.html">← Back to InovinLabs Hermes Suite</a> · <a href="https://github.com/KeyArgo/hermes-revamp">Source on GitHub</a> · MIT License</footer>
+<footer class="wrap"><div class="foot-inner">
+  <div><a href="index.html">← Back to InovinLabs Hermes Suite</a> · <a href="https://github.com/KeyArgo/hermes-revamp">Source on GitHub</a> · MIT License</div>
+  <div>Independent community plugin for Hermes Agent (not affiliated with Nous Research).</div>
+</div></footer>
 <script>
 function copyCmd(btn, text) {
   navigator.clipboard.writeText(text).then(() => {
     const prev = btn.textContent;
-    btn.textContent = "Copied";
+    btn.textContent = "Copied!";
     setTimeout(() => { btn.textContent = prev; }, 1400);
   });
+}
+function selectPack(packId) {
+  const cmds = {
+    all: "hermes plugins install omniscience && hermes plugins install revamp && hermes plugins install aura && hermes plugins install hermes-music-studio && hermes plugins install hail-hermes && hermes plugins install hermes-gameshelf",
+    dev: "hermes plugins install omniscience",
+    media: "hermes plugins install revamp && hermes plugins install aura && hermes plugins install hermes-music-studio",
+    voice: "hermes plugins install hail-hermes && hermes plugins install hermes-gameshelf"
+  };
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.pack === packId));
+  const code = document.getElementById("pack-cmd");
+  const btn = document.getElementById("pack-copy");
+  if (code && btn && cmds[packId]) {
+    code.textContent = cmds[packId];
+    btn.onclick = () => copyCmd(btn, cmds[packId]);
+  }
 }
 </script>
 </body></html>
