@@ -1,284 +1,250 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>InovinLabs Suite for Hermes Desktop — 6 Official Catalog Plugins</title>
-<meta name="description" content="Turn Hermes Desktop into a complete local-first workspace. Six official-catalog plugins: Omniscience, REVamp, Aura, Music Studio, Hail Hermes, and Game Center. Zero cloud accounts, zero telemetry."/>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InovinLabs Suite for Hermes Desktop</title>
+<meta name="description" content="Explore six local-first plugins for Hermes Desktop. Trace agent runs, write and play music, watch video, talk and play games. Pick your plugins and copy one install command.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ice:#79dcff;--edge:#ffffff1b;--muted:#a4b1c6;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;scroll-behavior:smooth}
+body{margin:0;background:#060913;color:#f6f9ff;font:16px/1.55 Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none;transition:.2s}button{background:none;border:none;padding:0}a:hover,button:hover{color:var(--ice)}
+:focus-visible{outline:3px solid white;outline-offset:5px}
+.wrap{width:min(89%,1240px);margin:auto}
+svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.flex,.btn,.brand,nav,.row,.links,.tabs,.metric,.check{display:flex;align-items:center;gap:10px}
+.row{justify-content:space-between}
+header{border-bottom:1px solid var(--edge);background:#060913}
+header .row{height:76px}
+.brand{font-size:22px;font-weight:700;letter-spacing:-1px}
+.brand svg{width:36px;height:36px;stroke:none}
+nav{gap:36px;color:#bfcbdd;font-size:14px}
+.btn{justify-content:center;border:1px solid #ffffff30;border-radius:10px;padding:0 21px;min-height:50px;font-weight:600;font-size:15px;background:linear-gradient(#ffffff0b,#ffffff04),#0b1120;white-space:nowrap}
+.btn:hover{border-color:var(--ice);transform:translateY(-2px)}
+.primary,.primary:hover{color:#03131d;background:linear-gradient(110deg,#90eaff,#64c8ff);box-shadow:0 0 28px #42bcff22,inset 0 1px #ffffff80;border-color:#a5edff}
+.primary:hover{filter:brightness(1.13)}
+.small{font-size:14px;min-height:39px;padding:0 15px;border-radius:9px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 79% 54%,#17245188,transparent 51%),linear-gradient(#080d1d,#060913)}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.scene{position:relative;padding:clamp(70px,6.3vw,98px) 0 clamp(78px,7vw,110px)}
+.eyebrow{display:flex;align-items:center;gap:11px;color:#b5ccdf;font:600 11px/1.5 var(--mono);letter-spacing:1.55px;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:100%;background:#70ffd1;box-shadow:0 0 12px #50ffbd}
+h1,h2,h3,p{margin:0}
+h1{font-size:min(5.44vw,76px);line-height:1.055;letter-spacing:-.062em;margin:24px 0 21px}
+h1 span{background:linear-gradient(98deg,#83ecff 1%,#67baff 45%,#b49aff 96%);background-clip:text;color:transparent}
+.lede{font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:#b2bfd3;max-width:min(43vw,560px);text-wrap:pretty}
+.actions{margin-top:31px;gap:14px}
+.art{width:46%;position:absolute;right:-1.5%;top:50%;transform:translateY(-50%);aspect-ratio:1.35;container-type:inline-size}
+.key{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--r));border-radius:25%;display:grid;place-items:center;color:var(--c);background:linear-gradient(150deg,#ffffff30,transparent 35%,#0002 63%,#ffffff12),color-mix(in srgb,var(--c) 9%,#090e20);border:1px solid color-mix(in srgb,var(--c) 83%,white);box-shadow:inset 0 0 1cqw #ffffff29,inset 0 0 3cqw color-mix(in srgb,var(--c) 19%,transparent),0 .45cqw .1cqw #141a2c,0 .6cqw .15cqw var(--c),0 2cqw 3cqw #000a,0 0 7cqw color-mix(in srgb,var(--c) 37%,transparent);animation:float 6s ease-in-out infinite alternate;animation-delay:var(--d)}
+.key:before{content:"";position:absolute;inset:5%;border:1px solid #ffffff26;border-radius:23%;background:linear-gradient(150deg,#ffffff1c,transparent 52%)}
+.key svg{width:59%;height:59%;stroke-width:1.6;filter:drop-shadow(0 0 .8cqw currentColor)}
+.key:hover,.key:focus-visible{color:var(--c);scale:1.1;z-index:2}
+.key:after{content:attr(aria-label);position:absolute;top:116%;font:13px var(--mono);white-space:nowrap;background:#080e1e;padding:4px 9px;border-radius:5px;opacity:0}
+.key:is(:hover,:focus-visible):after{opacity:1}
+@keyframes float{to{translate:0 -1.6cqw}}
+.proof{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #91bfff26;border-radius:16px;background:linear-gradient(110deg,#101829,#0a101e);padding:24px 0}
+.metric{justify-content:center;gap:14px;font-size:13px;color:var(--muted);line-height:1.4}
+.metric+.metric{border-left:1px solid var(--edge)}
+.metric svg{font-size:23px;color:var(--ice);stroke-width:1.5}
+.metric strong{display:block;font-size:21px;color:white;letter-spacing:-.6px}
+section{padding-top:78px;scroll-margin-top:-14px}
+h2{font-size:clamp(34px,3.1vw,46px);letter-spacing:-.052em;line-height:1.15}
+.head{margin-bottom:29px}
+.tabs{gap:4px;padding:4px;background:#0b101e;border:1px solid var(--edge);border-radius:11px}
+.tabs button{padding:7px 17px;border-radius:7px;font-size:14px;color:#adb9cd}
+.tabs button[aria-pressed=true]{color:#a3e6ff;background:#19334b;box-shadow:inset 0 0 0 1px #6ccfff40}
+.tabs button:hover{color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+article,.panel{background:#0c1221;border:1px solid var(--edge);border-radius:18px;overflow:hidden}
+article{display:flex;flex-direction:column;transition:.25s;scroll-margin:28px}
+[hidden]{display:none!important}
+article:hover,article:target{border-color:var(--c);box-shadow:0 0 28px color-mix(in srgb,var(--c) 10%,transparent)}
+img{display:block;width:100%;height:auto;border-bottom:1px solid var(--edge)}
+.body{padding:22px;display:flex;flex-direction:column;flex:1;gap:16px}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.8px}
+.badge{font:12px var(--mono);color:var(--c)}
+.body p,.panel p{color:var(--muted);font-size:15px}
+.links{font-size:13px;gap:15px;margin-top:auto;flex-wrap:wrap;padding-top:5px}
+.links a{gap:4px}
+.links .btn{color:var(--c);margin-right:auto;padding:0 11px;font-size:13px}
+.panel{padding:32px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:55px;background:radial-gradient(ellipse at top,#35204a66,transparent 75%),#0c1221}
+.step{position:relative}
+.step>svg{width:32px;height:32px;color:var(--c);margin-bottom:12px}
+.step p,.trust p{margin-top:10px}
+.step+.step:before{content:"→";position:absolute;left:-44px;color:#7888a8;font-size:24px}
+.install{display:grid;grid-template-columns:2fr 1fr;gap:22px;margin-bottom:80px}
+.builder{background:linear-gradient(135deg,#112039,#0a101d)}
+.builder .row{flex-wrap:wrap;gap:20px}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}
+.check{cursor:pointer;position:relative;background:#080e1c;border:1px solid var(--edge);border-radius:10px;padding:13px;font-size:14px}
+.check svg{color:var(--c)}
+.check input{margin:0 0 0 auto;accent-color:var(--c);width:16px;height:16px;cursor:pointer}
+.check:has(:checked),.check:hover{border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.terminal{background:#040811;padding:18px;border:1px solid var(--edge);border-radius:12px;display:flex;align-items:center;gap:18px;justify-content:space-between}
+code{font:14px/1.8 var(--mono);color:#c6eeff;overflow-wrap:anywhere;user-select:all}
+button:disabled{opacity:.5;cursor:default}
+.trust{background:radial-gradient(ellipse at top right,#16403b66,transparent 75%),#0c1221}
+.trust svg{color:#7afcd0}
+.trust h3{margin-bottom:18px}
+footer{border-top:1px solid var(--edge);padding:33px 0;color:var(--muted);font-size:13px}
+footer .brand{font-size:19px;color:white}
+#notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:13px 20px;background:#16283a;color:white;border:1px solid #73d8ff77;border-radius:12px;box-shadow:0 10px 50px #000a;z-index:5;width:max-content;max-width:90%}
+#notice:empty{display:none}
+@media(max-width:1100px){
+.wrap{width:92%}.grid{grid-template-columns:repeat(2,1fr)}.metric{gap:9px}.metric svg{font-size:18px}.install{grid-template-columns:1fr}.panel{padding:24px}.art{width:44%}.lede{max-width:49vw}nav{gap:22px}}
+@media(max-width:800px){
+nav{display:none}.scene{padding:55px 0 15px;text-align:center}.eyebrow,.actions{justify-content:center}.art{position:relative;top:auto;right:auto;transform:none;width:min(90%,430px);margin:28px auto 0}.lede{max-width:520px;margin:auto;padding:0 6px}h1{font-size:9vw}.proof{grid-template-columns:repeat(3,1fr);gap:18px 0;padding:18px 0}.metric{flex-direction:column;text-align:center;gap:5px;font-size:12px}.metric strong{font-size:18px}.metric:nth-child(4){grid-column:span 2;flex-direction:row;border:0}.metric:last-child{flex-direction:row}.head,footer .row{flex-direction:column;align-items:flex-start;gap:18px}.flow{grid-template-columns:1fr;gap:28px}.step+.step:before{display:none}.step>svg{float:left;margin-right:16px}.step p{margin-left:48px}section{padding-top:52px}.grid{gap:14px}.body{padding:16px}.tabs button{padding:7px 13px}}
+@media(max-width:640px){
+.wrap{width:90%}header .row{height:64px}.brand{font-size:18px;gap:6px}.brand svg{width:29px}.small{padding:0 10px;font-size:13px;min-height:36px}.grid{grid-template-columns:1fr}.actions{gap:9px}.actions .btn{padding:0 13px;font-size:14px;min-height:46px;gap:7px}.eyebrow{font-size:10px;letter-spacing:1px}.lede{font-size:16px}.proof{display:flex;flex-wrap:wrap}.metric{width:33.33%;font-size:11px}.metric:nth-child(n+4){width:50%;gap:12px}.options{grid-template-columns:1fr 1fr}.check{padding:10px 8px;gap:5px;font-size:13px}.panel{padding:18px}.terminal{align-items:stretch;flex-direction:column}.tabs{width:100%;justify-content:space-between}.tabs button{padding:7px 9px}.install{margin-bottom:44px}.body{padding:20px}.actions{flex-wrap:wrap}}
+@media(max-width:380px){.check svg{display:none}.actions .btn{padding:0 9px;font-size:13px}.tabs button{padding:6px}.body{padding:15px}.links{gap:10px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+
 <meta property="og:title" content="InovinLabs Suite for Hermes Desktop — 6 Official Catalog Plugins"/>
-<meta property="og:description" content="Debug runs offline, play Winamp + MilkDrop, generate local music, talk from a Wear OS watch, and play refereed board games inside Hermes Desktop."/>
+<meta property="og:description" content="Six official-catalog, local-first plugins for Hermes Desktop: Omniscience, REVamp, Aura, Music Studio, Hail Hermes, and Game Center. Zero cloud accounts, zero telemetry."/>
 <meta property="og:image" content="https://keyargo.github.io/hermes-suite/banners/omniscience-banner.png"/>
-<link rel="stylesheet" href="styles.css"/>
-</head><body>
-<header class="nav"><div class="wrap inner">
-  <a class="brand" href="index.html"><span class="brand-dot"></span>InovinLabs <span>Hermes Suite</span></a>
-  <nav class="links"><a href="index.html" class="active">All 6</a><a href="omniscience.html" class="">Omniscience</a><a href="revamp.html" class="">REVamp</a><a href="aura.html" class="">Aura</a><a href="music-studio.html" class="">Music Studio</a><a href="hail-hermes.html" class="">Hail Hermes</a><a href="game-center.html" class="">Game Center</a></nav>
-</div></header>
-<main class="wrap">
-  <section class="hero">
-    <span class="eyebrow">● All 6 plugins live in the <a href="https://hermes-agent.nousresearch.com/marketplace/by/keyargo" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">official Nous Hermes Marketplace</a></span>
-    <h1>Turn Hermes Desktop into a <span class="grad">complete local-first workspace.</span></h1>
-    <p class="lead">Debug agent runs with offline step-by-step replay, spin local music with classic Winamp skins and 140 MilkDrop presets, render songs on your own GPU, talk from a Galaxy Watch, and challenge your agent to refereed chess — with zero cloud accounts and zero telemetry.</p>
-
-    <div class="proof-bar">
-      <div class="proof-item"><div class="proof-num">6 / 6</div><div class="proof-lbl">Live in official Nous catalog</div></div>
-      <div class="proof-item"><div class="proof-num">3,500+</div><div class="proof-lbl">Automated Python &amp; UI tests</div></div>
-      <div class="proof-item"><div class="proof-num">0</div><div class="proof-lbl">Cloud accounts or subscriptions</div></div>
-      <div class="proof-item"><div class="proof-num">0 B</div><div class="proof-lbl">Telemetry leaving your machine</div></div>
-    </div>
-
-    <div class="install-panel">
-      <div class="tabs">
-        <button class="tab-btn active" data-pack="all" onclick="selectPack('all')">Install All 6</button>
-        <button class="tab-btn" data-pack="dev" onclick="selectPack('dev')">Dev Debugger</button>
-        <button class="tab-btn" data-pack="media" onclick="selectPack('media')">Media &amp; Music Pack</button>
-        <button class="tab-btn" data-pack="voice" onclick="selectPack('voice')">Voice &amp; Games</button>
-      </div>
-      <div class="cmd-row">
-        <code id="pack-cmd">hermes plugins install omniscience &amp;&amp; hermes plugins install revamp &amp;&amp; hermes plugins install aura &amp;&amp; hermes plugins install hermes-music-studio &amp;&amp; hermes plugins install hail-hermes &amp;&amp; hermes plugins install hermes-gameshelf</code>
-        <button id="pack-copy" class="btn primary" onclick="copyCmd(this, 'hermes plugins install omniscience && hermes plugins install revamp && hermes plugins install aura && hermes plugins install hermes-music-studio && hermes plugins install hail-hermes && hermes plugins install hermes-gameshelf')">Copy command</button>
-      </div>
-    </div>
-  </section>
-
-  <div class="section-head">
-    <div class="section-kicker">The Suite</div>
-    <h2 class="section-title">Six purpose-built Desktop plugins, one unified standard</h2>
-    <p class="section-sub">Install one or install all six. Every plugin ships with real Hermes Desktop UI, explicit privacy disclosures, and MIT-licensed source code.</p>
-  </div>
-  <section class="grid"><article class="card" style="--card-accent:#67d4ff">
-  <a href="omniscience.html"><img class="thumb" src="banners/omniscience-banner.png" alt="Omniscience banner" loading="lazy"/></a>
-  <div class="body">
-    <div class="card-top">
-      <h2><a href="omniscience.html">Omniscience</a></h2>
-      <span class="badge">Observability &amp; Replay</span>
-    </div>
-    <p>Watch your Hermes agent live on an execution map, then scrub back to the exact step where a run broke.</p>
-    <div class="edge">Unlike cloud tracers, nothing leaves your machine: zero accounts, metadata-only SQLite, and deterministic offline replay.</div>
-    <div class="cmd-bar">
-      <code>hermes plugins install omniscience</code>
-      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install omniscience')">Copy</button>
-    </div>
-    <div class="actions">
-      <a href="omniscience.html"><strong>Explore Omniscience →</strong></a>
-      <span class="meta-pill">1,400+ tests · <a href="https://hermes-agent.nousresearch.com/marketplace/omniscience" target="_blank" rel="noopener">Marketplace</a> · <a href="https://github.com/KeyArgo/hermes-omniscience" target="_blank" rel="noopener">GitHub</a></span>
-    </div>
-  </div>
-</article><article class="card" style="--card-accent:#8ef7c8">
-  <a href="revamp.html"><img class="thumb" src="banners/revamp-banner.png" alt="REVamp banner" loading="lazy"/></a>
-  <div class="body">
-    <div class="card-top">
-      <h2><a href="revamp.html">REVamp</a></h2>
-      <span class="badge">Desktop Media</span>
-    </div>
-    <p>Classic Winamp inside Hermes Desktop — local music, audiobooks, internet radio, .wsz skins, and MilkDrop.</p>
-    <div class="edge">Full classic Winamp skin support (Skin Museum), synced lyrics, agent DJ controls, and direct playback of your Music Studio library.</div>
-    <div class="cmd-bar">
-      <code>hermes plugins install revamp</code>
-      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install revamp')">Copy</button>
-    </div>
-    <div class="actions">
-      <a href="revamp.html"><strong>Explore REVamp →</strong></a>
-      <span class="meta-pill">1,071+ tests · <a href="https://hermes-agent.nousresearch.com/marketplace/revamp" target="_blank" rel="noopener">Marketplace</a> · <a href="https://github.com/KeyArgo/hermes-revamp" target="_blank" rel="noopener">GitHub</a></span>
-    </div>
-  </div>
-</article><article class="card" style="--card-accent:#ffb347">
-  <a href="aura.html"><img class="thumb" src="banners/aura-banner.png" alt="Aura banner" loading="lazy"/></a>
-  <div class="body">
-    <div class="card-top">
-      <h2><a href="aura.html">Aura</a></h2>
-      <span class="badge">Film &amp; Visualizer</span>
-    </div>
-    <p>Dock a film, lecture, or playlist beside your work — or let 140 MilkDrop WebGL presets breathe with your speakers.</p>
-    <div class="edge">Listens to system loopback only (never your microphone), requires zero accounts, and reacts to your agent&#x27;s live moods.</div>
-    <div class="cmd-bar">
-      <code>hermes plugins install aura</code>
-      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install aura')">Copy</button>
-    </div>
-    <div class="actions">
-      <a href="aura.html"><strong>Explore Aura →</strong></a>
-      <span class="meta-pill">621 tests · <a href="https://hermes-agent.nousresearch.com/marketplace/aura" target="_blank" rel="noopener">Marketplace</a> · <a href="https://github.com/KeyArgo/hermes-aura" target="_blank" rel="noopener">GitHub</a></span>
-    </div>
-  </div>
-</article><article class="card" style="--card-accent:#ff66d9">
-  <a href="music-studio.html"><img class="thumb" src="banners/music-studio-banner.png" alt="Music Studio banner" loading="lazy"/></a>
-  <div class="body">
-    <div class="card-top">
-      <h2><a href="music-studio.html">Music Studio</a></h2>
-      <span class="badge">Creative Studio</span>
-    </div>
-    <p>Describe a song. Hermes drafts lyrics and style with you, renders on your own hardware, and checks the take.</p>
-    <div class="edge">Nothing renders until you approve; runs locally on ACE-Step 1.5 or MiniMax Music 3 via ComfyUI with no subscription lock-in.</div>
-    <div class="cmd-bar">
-      <code>hermes plugins install hermes-music-studio</code>
-      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install hermes-music-studio')">Copy</button>
-    </div>
-    <div class="actions">
-      <a href="music-studio.html"><strong>Explore Music Studio →</strong></a>
-      <span class="meta-pill">3-OS CI verified · <a href="https://hermes-agent.nousresearch.com/marketplace/hermes-music-studio" target="_blank" rel="noopener">Marketplace</a> · <a href="https://github.com/KeyArgo/hermes-music-studio" target="_blank" rel="noopener">GitHub</a></span>
-    </div>
-  </div>
-</article><article class="card" style="--card-accent:#ff7a59">
-  <a href="hail-hermes.html"><img class="thumb" src="banners/hail-hermes-banner.png" alt="Hail Hermes banner" loading="lazy"/></a>
-  <div class="body">
-    <div class="card-top">
-      <h2><a href="hail-hermes.html">Hail Hermes</a></h2>
-      <span class="badge">Voice &amp; Watch</span>
-    </div>
-    <p>Talk to your Hermes agent out loud — in the Desktop voice panel, or from a Wear OS watch paired in 4 digits.</p>
-    <div class="edge">Real local-network watch pairing (no cloud relay), auto-reconnects on drops, and works in Desktop even without a watch.</div>
-    <div class="cmd-bar">
-      <code>hermes plugins install hail-hermes</code>
-      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install hail-hermes')">Copy</button>
-    </div>
-    <div class="actions">
-      <a href="hail-hermes.html"><strong>Explore Hail Hermes →</strong></a>
-      <span class="meta-pill">483 tests · <a href="https://hermes-agent.nousresearch.com/marketplace/hail-hermes" target="_blank" rel="noopener">Marketplace</a> · <a href="https://github.com/KeyArgo/hail-hermes" target="_blank" rel="noopener">GitHub</a></span>
-    </div>
-  </div>
-</article><article class="card" style="--card-accent:#5ff0d0">
-  <a href="game-center.html"><img class="thumb" src="banners/game-center-banner.png" alt="Game Center banner" loading="lazy"/></a>
-  <div class="body">
-    <div class="card-top">
-      <h2><a href="game-center.html">Game Center</a></h2>
-      <span class="badge">Games &amp; Arena</span>
-    </div>
-    <p>Eleven real board and card games inside Hermes Desktop — each with its own rules engine and referee.</p>
-    <div class="edge">Models cannot hallucinate illegal moves: the referee validates every turn, and you can play solo, 2-player, vs. Hermes, or opt-in online.</div>
-    <div class="cmd-bar">
-      <code>hermes plugins install hermes-gameshelf</code>
-      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install hermes-gameshelf')">Copy</button>
-    </div>
-    <div class="actions">
-      <a href="game-center.html"><strong>Explore Game Center →</strong></a>
-      <span class="meta-pill">3-OS CI verified · <a href="https://hermes-agent.nousresearch.com/marketplace/hermes-gameshelf" target="_blank" rel="noopener">Marketplace</a> · <a href="https://github.com/KeyArgo/hermes-game-center" target="_blank" rel="noopener">GitHub</a></span>
-    </div>
-  </div>
-</article></section>
-
-  <div class="section-head">
-    <div class="section-kicker">Better Together</div>
-    <h2 class="section-title">Workflows no single plugin can offer</h2>
-    <p class="section-sub">Each plugin works great on its own — and unlocks new loops when paired across the suite.</p>
-  </div>
-  <section class="flow-grid">
-    <div class="flow-card">
-      <div class="flow-chain">Music Studio → REVamp → Aura</div>
-      <h3>Create, play, and visualize — 100% local</h3>
-      <p>Draft lyrics and render a full song on your own GPU in Music Studio, queue it automatically in REVamp with a classic .wsz skin, and watch Aura's 140 MilkDrop presets react to your speakers in real time.</p>
-    </div>
-    <div class="flow-card">
-      <div class="flow-chain">Omniscience + Hail Hermes</div>
-      <h3>Steer from your wrist, audit every step</h3>
-      <p>Kick off a task from your Galaxy Watch via Hail Hermes over local Wi-Fi, then inspect the exact execution graph and scrub through every model call and tool invocation offline in Omniscience.</p>
-    </div>
-    <div class="flow-card">
-      <div class="flow-chain">Game Center + Aura</div>
-      <h3>Refereed AI matches beside your stream</h3>
-      <p>Dock a lecture or film in Aura's side pane while challenging your own Hermes model to chess, go, or sea battle — with a rules engine that catches and rejects illegal moves.</p>
-    </div>
-  </section>
-
-  <div class="section-head">
-    <div class="section-kicker">Why Local-First Wins</div>
-    <h2 class="section-title">InovinLabs Suite vs. typical cloud-backed plugins</h2>
-  </div>
-  <div class="table-wrap">
-    <table class="trust-table">
-      <thead><tr><th>What matters</th><th>InovinLabs Hermes Suite</th><th>Typical SaaS / Cloud-pipe plugins</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Setup time</strong></td><td class="ok">One CLI command — works immediately</td><td>Create account, grab API keys, configure endpoints</td></tr>
-        <tr><td><strong>Your prompts &amp; audio</strong></td><td class="ok">Stays on your machine (loopback / local SQLite)</td><td>Shipped to third-party servers by default</td></tr>
-        <tr><td><strong>Interface</strong></td><td class="ok">Native Hermes Desktop panels, maps &amp; players</td><td>Headless exporter — jump to an external web dashboard</td></tr>
-        <tr><td><strong>Offline resilience</strong></td><td class="ok">Full local playback, replay, voice &amp; games offline</td><td>Dead or degraded whenever the cloud backend drops</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="section-head">
-    <div class="section-kicker">Transparency</div>
-    <h2 class="section-title">InovinLabs Trust Card</h2>
-    <p class="section-sub">Every claim verified in the official Nous catalog disclosures and public CI runs.</p>
-  </div>
-  <div class="table-wrap">
-    <table class="trust-table">
-      <thead><tr><th>Plugin</th><th>Catalog Status</th><th>Test Coverage</th><th>Platforms</th><th>Telemetry / Network Posture</th></tr></thead>
-      <tbody><tr>
-  <td><strong><a href="omniscience.html">Omniscience</a></strong></td>
-  <td class="ok">Live in official catalog</td>
-  <td>1,400+ tests</td>
-  <td>Windows · macOS · Linux</td>
-  <td>None (metadata-only SQLite on 127.0.0.1)</td>
-</tr><tr>
-  <td><strong><a href="revamp.html">REVamp</a></strong></td>
-  <td class="ok">Live in official catalog</td>
-  <td>1,071+ tests</td>
-  <td>Windows · macOS · Linux</td>
-  <td>None (local playback; opt-in Radio Browser / lyrics)</td>
-</tr><tr>
-  <td><strong><a href="aura.html">Aura</a></strong></td>
-  <td class="ok">Live in official catalog</td>
-  <td>621 tests</td>
-  <td>Windows · Linux (macOS via BlackHole)</td>
-  <td>None (system loopback only, never microphone)</td>
-</tr><tr>
-  <td><strong><a href="music-studio.html">Music Studio</a></strong></td>
-  <td class="ok">Live in official catalog</td>
-  <td>3-OS CI verified</td>
-  <td>Windows · macOS · Linux</td>
-  <td>None (talks only to render hosts you configure)</td>
-</tr><tr>
-  <td><strong><a href="hail-hermes.html">Hail Hermes</a></strong></td>
-  <td class="ok">Live in official catalog</td>
-  <td>483 tests</td>
-  <td>Windows · Linux · Wear OS</td>
-  <td>None (local loopback / LAN only)</td>
-</tr><tr>
-  <td><strong><a href="game-center.html">Game Center</a></strong></td>
-  <td class="ok">Live in official catalog</td>
-  <td>3-OS CI verified</td>
-  <td>Windows · macOS · Linux</td>
-  <td>None (offline by default; online lobby opt-in)</td>
-</tr></tbody>
-    </table>
-  </div>
-
-  <div class="section-head">
-    <div class="section-kicker">Quick Answers</div>
-    <h2 class="section-title">FAQ</h2>
-  </div>
-  <section class="faq">
-    <details><summary>Do I need any cloud accounts, subscriptions, or API keys?</summary><p>No. All six plugins work out of the box with zero InovinLabs accounts and zero subscriptions. Optional features (like Game Center's online lobby or remote Music Studio render servers) stay off until you turn them on.</p></details>
-    <details><summary>Does Omniscience store my prompts or tool outputs?</summary><p>Never. Omniscience records sanitized metadata only (IDs, timestamps, durations, model/provider names, token counts, statuses, tool names, and character lengths) into a local SQLite file. Prompts, conversation text, arguments, outputs, and credentials are never stored.</p></details>
-    <details><summary>Can I install just one plugin instead of the whole suite?</summary><p>Yes. Every plugin is an independent entry in the official Nous catalog. Install just the one you want with <code>hermes plugins install &lt;name&gt;</code>, or install several together.</p></details>
-    <details><summary>How do I find all six inside Hermes CLI?</summary><p>Run <code>hermes plugins search inovinlabs</code> (once catalog metadata syncs) or install directly by ID: <code>omniscience</code>, <code>revamp</code>, <code>aura</code>, <code>hermes-music-studio</code>, <code>hail-hermes</code>, and <code>hermes-gameshelf</code>.</p></details>
-  </section>
-</main>
-<footer class="wrap"><div class="foot-inner">
-  <div>Built by <a href="https://github.com/KeyArgo">KeyArgo</a> · InovinLabs · MIT Licensed</div>
-  <div>Independent community suite for <a href="https://github.com/NousResearch/hermes-agent">NousResearch/hermes-agent</a> (not affiliated with Nous Research).</div>
-</div></footer>
+</head>
+<body id="top">
+<header><div class="wrap row"><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="ice" x2="1" y2="1"><stop stop-color="#95faff"/><stop offset="1" stop-color="#588bff"/></linearGradient></defs><g fill="url(#ice)"><path d="M2 29 15 6h8L10 29zM13 34 29 6l4 7-12 21zM25 34l9-16 4 7-5 9z"/></g></svg>InovinLabs</a><nav><a href="#plugins">Plugins</a><a href="#workflow">Better Together</a><a href="#install">Install</a></nav><a class="btn small" href="https://hermes-agent.nousresearch.com/marketplace/by/keyargo">Marketplace <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></header>
+<main>
+<div class="hero"><canvas aria-hidden="true"></canvas><div class="wrap scene">
+<div class="eyebrow"><i class="dot"></i>Live in the official Hermes catalog</div>
+<h1>InovinLabs Suite<br><span>for Hermes Desktop</span></h1>
+<p class="lede">Six local-first plugins for tracing agent runs, making music, watching video, talking to Hermes and playing games.</p>
+<div class="flex actions"><a class="btn primary" href="#install"><svg viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h8"/></svg>Build your install</a><a class="btn" href="#plugins">Explore plugins <svg viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div>
+<div class="art" aria-label="Jump to a plugin"></div>
+</div></div>
+<div class="wrap">
+<div class="proof"></div>
+<section id="plugins"><div class="row head"><h2>Explore plugins</h2><div class="tabs" id="filters" role="group" aria-label="Filter plugins"></div></div><div class="grid"></div></section>
+<section id="workflow"><h2 class="head">Better Together</h2><div class="panel flow"></div></section>
+<section id="install" class="install">
+<div class="panel builder"><div class="row"><h2>Build your install</h2><div class="tabs" role="group" aria-label="Plugin packs" id="packs"></div></div>
+<div class="options"></div>
+<div class="terminal"><code aria-live="polite"></code><button id="copy" class="btn primary small">Copy command</button></div>
+</div>
+<aside class="panel trust"><h3 class="flex"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/></svg>Local-first by design</h3><p>Zero cloud accounts required. The suite sends 0 bytes of telemetry.</p><p>Omniscience keeps only metadata on 127.0.0.1. Aura listens to system audio, never your microphone. Online play in Game Center is opt-in.</p><p>3,500+ automated tests across the suite. All six plugins are MIT licensed.</p></aside>
+</section>
+</div></main>
+<footer><div class="wrap row"><a class="brand" href="#top">InovinLabs ↑</a><p>Independent community suite by InovinLabs (KeyArgo) for NousResearch/hermes-agent. Not affiliated with Nous Research.</p></div></footer>
+<div role="status" id="notice"></div>
 <script>
-function copyCmd(btn, text) {
-  navigator.clipboard.writeText(text).then(() => {
-    const prev = btn.textContent;
-    btn.textContent = "Copied!";
-    setTimeout(() => { btn.textContent = prev; }, 1400);
-  });
+const $=q=>document.querySelector(q);
+const paths=[
+'M2 12Q12 -3 22 12Q12 27 2 12Z M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2',
+'M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4',
+'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+'M9 18a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0V6l12-3v12a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0M9 10l12-3',
+'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-3 0h6',
+'M7 6h10q4 0 5 10 0 6-6 0H8q-6 6-6 0Q3 6 7 6zM6 11h4m-2-2v4m7-1h.3m2.1-2h.3',
+'M9 8h10q2 0 2 2v10q0 1-2 1H9q-1 0-1-1V9q0-1 1-1ZM4 16H3V3h13v1',
+'M5 19 19 5M6 5h13v13',
+'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+'M12 2 21 7v10l-9 5-9-5V7zM8 12l3 3 5-6',
+'M3 3l18 18M5 9a5 5 0 0 0 1 10h9M9 5a7 7 0 0 1 10 6q5 2 2 6',
+'M4 20v-6m5 6V9m5 11V4m5 16V7',
+'M12 3v17M5 21h14M3 6h18M6 6l-4 9q4 4 8 0L6 6Zm12 0-4 9q4 4 8 0z'
+];
+const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>';
+const plugins=[
+['Omniscience','omniscience','omniscience','#67d4ff','Tools','1,400+ tests','Trace a local LLM run on a live execution graph. Replay each step deterministically. SQLite stores metadata only, never prompts, arguments or outputs.',[16,42,21,-12]],
+['REVamp','revamp','revamp','#8ef7c8','Media','1,071+ tests','Play local music, audiobooks and radio in a Winamp-style player. Load .wsz skins, follow synced lyrics or let your agent DJ with MilkDrop visuals.',[44,20,18,8]],
+['Aura','aura','aura','#ffb347','Media','621 tests','Dock YouTube or MP4 video beside your work. Drive 140 MilkDrop and Butterchurn WebGL presets with system audio and see live agent mood reactions.',[80,26,16,13]],
+['Music Studio','music-studio','hermes-music-studio','#ff66d9','Media','3-OS CI verified','Draft lyrics and style with Hermes. Approve the song before rendering with ACE-Step 1.5 or MiniMax Music 3 through ComfyUI.',[55,53,23,-8]],
+['Hail Hermes','hail-hermes','hail-hermes','#ff7a59','Tools','483 tests','Push to talk on Desktop, with or without a watch. Pair Wear OS or Galaxy Watch over your LAN with four digits. It reconnects automatically after drops.',[29,79,16,9]],
+['Game Center','game-center','hermes-gameshelf','#5ff0d0','Games','3-OS CI verified','Play 11+ refereed board and card games, from chess and go to blackjack. Face built-in AI, your Hermes model, a local player or an online opponent.',[85,69,19,12]]
+];
+const command=ids=>'hermes plugins install '+ids.join(' ');
+const market='https://hermes-agent.nousresearch.com/marketplace/';
+const banners=["banners/omniscience-banner.png","banners/revamp-banner.png","banners/aura-banner.png","banners/music-studio-banner.png","banners/hail-hermes-banner.png","banners/game-center-banner.png"];
+$('.proof').innerHTML=[['6','Catalog plugins'],['3,500+','Automated tests'],['0','Cloud accounts'],['0 bytes','Telemetry'],['MIT','Licensed']].map(([v,l],i)=>`<div class="metric">${icon(i+8)}<div><strong>${v}</strong>${l}</div></div>`).join('');
+plugins.forEach(([name,slug,id,c,group,proof,desc,[x,y,s,r]],i)=>{
+$('.art').insertAdjacentHTML('beforeend',`<a class="key" href="#${slug}" aria-label="${name}" style="--c:${c};--x:${x}%;--y:${y}%;--s:${s}%;--r:${r}deg;--d:-${i}s">${icon(i)}</a>`);
+$('.grid').insertAdjacentHTML('beforeend',`<article id="${slug}" style="--c:${c}" data-group="${group}"><img src="${banners[i]}" width="1200" height="600" alt="${name} plugin preview"><div class="body"><div class="row"><h3>${name}</h3><span class="badge">${proof}</span></div><p>${desc}</p><div class="links"><button class="btn small" aria-label="Copy install command for ${name}" title="${command([id])}">${icon(6)} Copy install</button><a class="flex" href="${market+id}">Marketplace ${icon(7)}</a><a class="flex" href="https://github.com/KeyArgo/${slug==="hail-hermes"?slug:"hermes-"+slug}">GitHub ${icon(7)}</a></div></div></article>`);
+$('#'+slug+' button').onclick=()=>copyText(command([id]),name+' install command');
+$('.options').insertAdjacentHTML('beforeend',`<label class="check" style="--c:${c}">${icon(i)}${name}<input type="checkbox" value="${id}" checked></label>`);
+});
+$('.flow').innerHTML=[[3,'Write in Music Studio','Start with a lyric or a style. Refine the draft with Hermes, then approve it for rendering.'],[1,'Listen in REVamp','Play the finished track straight from Music Studio. Hear how it fits alongside your local collection.'],[2,'Visualize in Aura','Pick one of 140 presets. Aura follows the audio playing on your system, so the track drives the visuals.']].map(([i,t,d])=>`<div class="step" style="--c:${plugins[i][3]}">${icon(i)}<h3>${t}</h3><p>${d}</p></div>`).join('');
+const all=q=>Array.from(document.querySelectorAll(q));
+function tabs(id,labels,change){
+labels.forEach((label,i)=>{
+const b=document.createElement('button');b.textContent=label;b.onclick=()=>change(i);$(id).append(b)
+})
 }
-function selectPack(packId) {
-  const cmds = {
-    all: "hermes plugins install omniscience && hermes plugins install revamp && hermes plugins install aura && hermes plugins install hermes-music-studio && hermes plugins install hail-hermes && hermes plugins install hermes-gameshelf",
-    dev: "hermes plugins install omniscience",
-    media: "hermes plugins install revamp && hermes plugins install aura && hermes plugins install hermes-music-studio",
-    voice: "hermes plugins install hail-hermes && hermes plugins install hermes-gameshelf"
-  };
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.pack === packId));
-  const code = document.getElementById("pack-cmd");
-  const btn = document.getElementById("pack-copy");
-  if (code && btn && cmds[packId]) {
-    code.textContent = cmds[packId];
-    btn.onclick = () => copyCmd(btn, cmds[packId]);
-  }
+function mark(id,active){all(id+' button').forEach((b,i)=>b.setAttribute('aria-pressed',i===active))}
+const groups=['All','Tools','Media','Games'];
+function filter(i){mark('#filters',i);all('article').forEach(a=>a.hidden=!!i&&a.dataset.group!==groups[i])}
+tabs('#filters',groups,filter);filter(0);
+all('.key').forEach(a=>a.onclick=()=>filter(0));
+window.addEventListener('hashchange',()=>{const el=document.getElementById(location.hash.slice(1));if(el?.hidden){filter(0);el.scrollIntoView()}});
+const boxes=all('.options input');
+const packs=['111111','011100','100010','000000'];
+function refresh(){
+const ids=boxes.filter(b=>b.checked).map(b=>b.value);
+$('code').textContent=ids.length?command(ids):'Choose at least one plugin.';
+$('#copy').disabled=!ids.length;
+mark('#packs',packs.indexOf(boxes.map(b=>+b.checked).join('')))
+}
+tabs('#packs',['All six','Media','Tools','Clear'],i=>{boxes.forEach((b,j)=>b.checked=packs[i][j]==='1');refresh()});
+$('.options').onchange=refresh;refresh();
+$('#copy').onclick=()=>copyText($('code').textContent,'Install command');
+let timer;
+async function copyText(value,label){
+let ok=false;
+try{await navigator.clipboard.writeText(value);ok=true}catch{
+const el=document.createElement('textarea');el.value=value;el.style='position:fixed;top:0;opacity:0';document.body.append(el);el.select();
+try{ok=document.execCommand('copy')}catch{}el.remove()
+}
+if(!ok){window.prompt('Select and copy your install command',value);return}
+clearTimeout(timer);$('#notice').textContent='✓ '+label+' copied';timer=setTimeout(()=>$('#notice').textContent='',2300)
 }
 </script>
-</body></html>
+<script>
+function sky(){
+const canvas=$('canvas'),ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,devicePixelRatio||1),mobile=w<=800;
+canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d);
+let seed=379;
+const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+const y0=mobile?$('.art').offsetTop+$('.art').offsetHeight*.52:h*.52;
+const height=mobile?$('.art').offsetHeight:h;
+const colors=['#3f85ff','#50deff','#8261ff','#ef60d8','#ff9950','#41dfd4'];
+ctx.globalCompositeOperation='lighter';
+for(let i=0;i<w*1.25;i++){
+const x=rand()*w,y=rand()*h,z=rand();
+ctx.fillStyle=colors[i%6];ctx.globalAlpha=z*z*(mobile?y<y0-height*.52?.13:.55:x<w*.45?.13:.56);
+ctx.beginPath();ctx.arc(x,y,z**8*1.15+.3,0,7);ctx.fill();
+}
+const fade=ctx.createLinearGradient(0,0,w,0);
+['#285ffe','#3085ff','#38cbff','#507aff','#ac5aff','#ff56b9','#ff9152'].forEach((color,i)=>fade.addColorStop([0,.36,.57,.67,.78,.9,1][i],color));
+ctx.strokeStyle=fade;
+function line(a,b){
+ctx.beginPath();
+for(let x=0;x<w+5;x+=4){
+const t=mobile?.5+.5*x/w:x/w;
+const u=t-.76;
+const shape=.28*Math.sin(7*t-1.25)-.055*Math.sin(18*t+a*1.9+b)+.13;
+const offset=.15*Math.sin(u*10+b*1.5+a*1.4)+a*.11;
+const y=y0+height*(shape+offset+.055*Math.sin(t*22+b));
+if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)
+}
+ctx.stroke()
+}
+for(let b=0;b<3;b++){
+for(let j=0;j<72;j++){
+const a=j/36-1;
+ctx.lineWidth=j%12===0?10:rand()*.8+.3;ctx.globalAlpha=j%12===0?.012:.032+rand()**4*.19;
+line(a,b)
+}
+}
+if(!mobile){
+ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+const mask=ctx.createLinearGradient(0,0,w*.68,0);
+mask.addColorStop(0,'#070b18ee');mask.addColorStop(.63,'#070b18ef');mask.addColorStop(1,'#070b1800');
+ctx.fillStyle=mask;ctx.fillRect(0,0,w,h)
+}
+}
+sky();let redraw;window.addEventListener('resize',()=>{clearTimeout(redraw);redraw=setTimeout(sky,90)});
+</script>
+</body>
+</html>
