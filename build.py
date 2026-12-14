@@ -16,7 +16,7 @@ PLUGINS = [
         "tagline": "Local LLM tracing, agent observability, and live execution graph for Hermes Agent.",
         "summary": "Watch every session, turn, model request, tool call, subagent, token usage, and latency on a live canvas, rewind recorded runs with deterministic timeline replay, and read plain-English failure briefings.",
         "repo": "https://github.com/KeyArgo/hermes-omniscience",
-        "image": "https://raw.githubusercontent.com/KeyArgo/hermes-omniscience/e78ab9fc2ddc0347446629fe4c4faef024c8d0e6/docs/screenshots/hero.png",
+        "image": "banners/omniscience-banner.png",
         "tests": "1,400+ tests",
         "telemetry": "None (metadata-only local SQLite)",
         "features": [
@@ -36,7 +36,7 @@ PLUGINS = [
         "tagline": "Winamp-style music player for local files, audiobooks, and internet radio in Hermes Desktop.",
         "summary": "Play local audio libraries, audiobooks, and internet radio right inside Hermes Desktop with MilkDrop visualizer, classic .wsz skins, playlists, synchronized lyrics, and Music Studio library playback.",
         "repo": "https://github.com/KeyArgo/hermes-revamp",
-        "image": "https://raw.githubusercontent.com/KeyArgo/hermes-revamp/ba151786747978995799017316992def3fa96fe8/assets/social-card.png",
+        "image": "banners/revamp-banner.png",
         "tests": "1,071+ tests",
         "telemetry": "None (local playback, optional Radio Browser / lyrics)",
         "features": [
@@ -56,7 +56,7 @@ PLUGINS = [
         "tagline": "YouTube video player, direct MP4/WebM film pane, internet radio, and MilkDrop / Butterchurn visualizer.",
         "summary": "Watch YouTube videos, lectures, playlists, or direct MP4/WebM streams in the Right panel, on the Aura page, or in a floating watch window, paired with 140 audio-reactive WebGL visualizer presets and live agent moods.",
         "repo": "https://github.com/KeyArgo/hermes-aura",
-        "image": "https://raw.githubusercontent.com/KeyArgo/hermes-aura/6b72d2a32b68cf233cebbd4e65b4c3a6657cc476/assets/visualiser-tokamak-witchery.jpg",
+        "image": "banners/aura-banner.png",
         "tests": "CI verified",
         "telemetry": "None (system loopback only, never microphone)",
         "features": [
@@ -76,7 +76,7 @@ PLUGINS = [
         "tagline": "AI music generator and songwriting studio for Hermes Agent (text-to-music).",
         "summary": "Describe a song and Hermes drafts lyrics and style with you, renders nothing until you approve, then makes a real take on ACE-Step 1.5 (local or remote server) or MiniMax Music 3 through ComfyUI and verifies the result.",
         "repo": "https://github.com/KeyArgo/hermes-music-studio",
-        "image": "https://raw.githubusercontent.com/KeyArgo/hermes-music-studio/00bddcc548fcfb9ec0d38487f39347a02634b46e/assets/catalog/banner.png",
+        "image": "banners/music-studio-banner.png",
         "tests": "CI verified",
         "telemetry": "None (renders on your chosen local/remote engine)",
         "features": [
@@ -96,7 +96,7 @@ PLUGINS = [
         "tagline": "Push-to-talk voice assistant (STT & TTS) for Hermes Desktop and Wear OS smartwatches.",
         "summary": "Talk to your Hermes agent out loud in a desktop voice panel or from a Wear OS watch (including Galaxy Watch) paired in four digits over your local network. Replies are spoken aloud and sessions resolve to folders on disk.",
         "repo": "https://github.com/KeyArgo/hail-hermes",
-        "image": "https://raw.githubusercontent.com/KeyArgo/hail-hermes/d64f83319728319c2a325d2255bc254870c66a12/assets/screenshots/01-talk.png",
+        "image": "banners/hail-hermes-banner.png",
         "tests": "483 tests",
         "telemetry": "None (local network only, 4-digit pairing)",
         "features": [
@@ -116,7 +116,7 @@ PLUGINS = [
         "tagline": "Playable board and card games inside Hermes Desktop with a rules engine and referee.",
         "summary": "Play chess, go, checkers, connect four, reversi, gomoku, hex, breakthrough, sea battle, blackjack, and slots — solo vs. built-in AI opponents, local multiplayer, your own Hermes model, or opt-in online multiplayer.",
         "repo": "https://github.com/KeyArgo/hermes-game-center",
-        "image": "https://raw.githubusercontent.com/KeyArgo/hermes-game-center/bd98769be0e1f779ea36331340df2b5252eecf7b/screenshots/game-center-home.png",
+        "image": "banners/game-center-banner.png",
         "tests": "CI verified",
         "telemetry": "None (local play offline; online lobby opt-in)",
         "features": [
