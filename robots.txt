@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://keyargo.github.io/hermes-suite/sitemap.xml

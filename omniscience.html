@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Omniscience — Local Debugger, Trace Viewer &amp; Replay for Hermes Agent</title>
+<meta name="description" content="Watch every session, turn, model request, tool call, subagent, token usage, and latency on a live canvas, rewind recorded runs with deterministic timeline replay, and read plain-English failure briefings."/>
+<link rel="stylesheet" href="styles.css"/>
+</head><body>
+<header class="nav"><div class="wrap inner">
+  <a class="brand" href="index.html">InovinLabs <span>Hermes Suite</span></a>
+  <nav class="links"><a href="index.html" class="">Suite</a><a href="omniscience.html" class="active">Omniscience</a><a href="revamp.html" class="">REVamp</a><a href="aura.html" class="">Aura</a><a href="music-studio.html" class="">Music Studio</a><a href="hail-hermes.html" class="">Hail Hermes</a><a href="game-center.html" class="">Game Center</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Official Hermes Plugin Catalog · Observability &amp; Replay</span>
+    <h1>Omniscience</h1>
+    <p class="lead">Watch every session, turn, model request, tool call, subagent, token usage, and latency on a live canvas, rewind recorded runs with deterministic timeline replay, and read plain-English failure briefings.</p>
+    <div class="install-box">
+      <code>hermes plugins install omniscience</code>
+      <button class="btn primary" onclick="copyCmd(this, 'hermes plugins install omniscience')">Copy</button>
+      <a class="btn" href="https://github.com/KeyArgo/hermes-omniscience" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+  </section>
+
+  <img class="hero-shot" src="https://raw.githubusercontent.com/KeyArgo/hermes-omniscience/e78ab9fc2ddc0347446629fe4c4faef024c8d0e6/docs/screenshots/hero.png" alt="Omniscience screenshot"/>
+
+  <section class="two-col">
+    <div class="panel">
+      <h3>What it does</h3>
+      <ul><li>Live React Flow execution graph of sessions, turns, model calls, tools, and subagents</li><li>Deterministic step-by-step timeline replay scrubber without re-running anything</li><li>Plain-English failure briefings, latency breakdown, and /omni chat commands</li><li>Metadata-only SQLite storage on 127.0.0.1: prompts, arguments, and outputs are never stored</li></ul>
+    </div>
+    <div class="panel">
+      <h3>Privacy &amp; trust</h3>
+      <p style="color:var(--ink-muted);margin:0 0 12px">Recorder makes zero network calls. Viewer binds 127.0.0.1 with a per-launch key and opens the database read-only.</p>
+      <p style="margin:0"><strong>Verification:</strong> 1,400+ tests<br/><strong>Telemetry:</strong> None (metadata-only local SQLite)</p>
+    </div>
+  </section>
+
+  <h2 class="section-title">More from the InovinLabs Hermes Suite</h2>
+  <section class="grid"><div class="panel">
+  <h3><a href="revamp.html">REVamp</a></h3>
+  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">Winamp-style music player for local files, audiobooks, and internet radio in Hermes Desktop.</p>
+  <code style="font-size:0.8rem">hermes plugins install revamp</code>
+</div><div class="panel">
+  <h3><a href="aura.html">Aura</a></h3>
+  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">YouTube video player, direct MP4/WebM film pane, internet radio, and MilkDrop / Butterchurn visualizer.</p>
+  <code style="font-size:0.8rem">hermes plugins install aura</code>
+</div><div class="panel">
+  <h3><a href="music-studio.html">Music Studio</a></h3>
+  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">AI music generator and songwriting studio for Hermes Agent (text-to-music).</p>
+  <code style="font-size:0.8rem">hermes plugins install hermes-music-studio</code>
+</div><div class="panel">
+  <h3><a href="hail-hermes.html">Hail Hermes</a></h3>
+  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">Push-to-talk voice assistant (STT &amp; TTS) for Hermes Desktop and Wear OS smartwatches.</p>
+  <code style="font-size:0.8rem">hermes plugins install hail-hermes</code>
+</div><div class="panel">
+  <h3><a href="game-center.html">Game Center</a></h3>
+  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">Playable board and card games inside Hermes Desktop with a rules engine and referee.</p>
+  <code style="font-size:0.8rem">hermes plugins install hermes-gameshelf</code>
+</div></section>
+</main>
+<footer class="wrap"><a href="index.html">← Back to InovinLabs Hermes Suite</a> · <a href="https://github.com/KeyArgo/hermes-omniscience">Source on GitHub</a> · MIT License</footer>
+<script>
+function copyCmd(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const prev = btn.textContent;
+    btn.textContent = "Copied";
+    setTimeout(() => { btn.textContent = prev; }, 1400);
+  });
+}
+</script>
+</body></html>

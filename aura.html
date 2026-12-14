@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Aura — YouTube Film Pane &amp; MilkDrop Music Visualizer for Hermes Desktop</title>
+<meta name="description" content="Watch YouTube videos, lectures, playlists, or direct MP4/WebM streams in the Right panel, on the Aura page, or in a floating watch window, paired with 140 audio-reactive WebGL visualizer presets and live agent moods."/>
+<link rel="stylesheet" href="styles.css"/>
+</head><body>
+<header class="nav"><div class="wrap inner">
+  <a class="brand" href="index.html">InovinLabs <span>Hermes Suite</span></a>
+  <nav class="links"><a href="index.html" class="">Suite</a><a href="omniscience.html" class="">Omniscience</a><a href="revamp.html" class="">REVamp</a><a href="aura.html" class="active">Aura</a><a href="music-studio.html" class="">Music Studio</a><a href="hail-hermes.html" class="">Hail Hermes</a><a href="game-center.html" class="">Game Center</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Official Hermes Plugin Catalog · Desktop Media</span>
+    <h1>Aura</h1>
+    <p class="lead">Watch YouTube videos, lectures, playlists, or direct MP4/WebM streams in the Right panel, on the Aura page, or in a floating watch window, paired with 140 audio-reactive WebGL visualizer presets and live agent moods.</p>
+    <div class="install-box">
+      <code>hermes plugins install aura</code>
+      <button class="btn primary" onclick="copyCmd(this, 'hermes plugins install aura')">Copy</button>
+      <a class="btn" href="https://github.com/KeyArgo/hermes-aura" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+  </section>
+
+  <img class="hero-shot" src="https://raw.githubusercontent.com/KeyArgo/hermes-aura/6b72d2a32b68cf233cebbd4e65b4c3a6657cc476/assets/visualiser-tokamak-witchery.jpg" alt="Aura screenshot"/>
+
+  <section class="two-col">
+    <div class="panel">
+      <h3>What it does</h3>
+      <ul><li>140 MilkDrop / Butterchurn WebGL presets driven by system loopback audio</li><li>YouTube keyless search, playlists, direct MP4/WebM playback, and internet radio</li><li>Live agent mood reactions for thinking, tools, approvals, errors, and streaming</li><li>Right panel, full Aura page, or floating watch window</li></ul>
+    </div>
+    <div class="panel">
+      <h3>Privacy &amp; trust</h3>
+      <p style="color:var(--ink-muted);margin:0 0 12px">Audio comes from system loopback only, never the microphone, and is analysed in memory. No account or uploads.</p>
+      <p style="margin:0"><strong>Verification:</strong> CI verified<br/><strong>Telemetry:</strong> None (system loopback only, never microphone)</p>
+    </div>
+  </section>
+
+  <h2 class="section-title">More from the InovinLabs Hermes Suite</h2>
+  <section class="grid"><div class="panel">
+  <h3><a href="omniscience.html">Omniscience</a></h3>
+  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">Local LLM tracing, agent observability, and live execution graph for Hermes Agent.</p>
+  <code style="font-size:0.8rem">hermes plugins install omniscience</code>
+</div><div class="panel">
+  <h3><a href="revamp.html">REVamp</a></h3>
+  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">Winamp-style music player for local files, audiobooks, and internet radio in Hermes Desktop.</p>
+  <code style="font-size:0.8rem">hermes plugins install revamp</code>
+</div><div class="panel">
+  <h3><a href="music-studio.html">Music Studio</a></h3>
+  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">AI music generator and songwriting studio for Hermes Agent (text-to-music).</p>
+  <code style="font-size:0.8rem">hermes plugins install hermes-music-studio</code>
+</div><div class="panel">
+  <h3><a href="hail-hermes.html">Hail Hermes</a></h3>
+  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">Push-to-talk voice assistant (STT &amp; TTS) for Hermes Desktop and Wear OS smartwatches.</p>
+  <code style="font-size:0.8rem">hermes plugins install hail-hermes</code>
+</div><div class="panel">
+  <h3><a href="game-center.html">Game Center</a></h3>
+  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">Playable board and card games inside Hermes Desktop with a rules engine and referee.</p>
+  <code style="font-size:0.8rem">hermes plugins install hermes-gameshelf</code>
+</div></section>
+</main>
+<footer class="wrap"><a href="index.html">← Back to InovinLabs Hermes Suite</a> · <a href="https://github.com/KeyArgo/hermes-aura">Source on GitHub</a> · MIT License</footer>
+<script>
+function copyCmd(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const prev = btn.textContent;
+    btn.textContent = "Copied";
+    setTimeout(() => { btn.textContent = prev; }, 1400);
+  });
+}
+</script>
+</body></html>

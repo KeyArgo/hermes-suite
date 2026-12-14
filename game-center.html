@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Game Center — Chess, Go, Card &amp; Board Games Inside Hermes Desktop</title>
+<meta name="description" content="Play chess, go, checkers, connect four, reversi, gomoku, hex, breakthrough, sea battle, blackjack, and slots — solo vs. built-in AI opponents, local multiplayer, your own Hermes model, or opt-in online multiplayer."/>
+<link rel="stylesheet" href="styles.css"/>
+</head><body>
+<header class="nav"><div class="wrap inner">
+  <a class="brand" href="index.html">InovinLabs <span>Hermes Suite</span></a>
+  <nav class="links"><a href="index.html" class="">Suite</a><a href="omniscience.html" class="">Omniscience</a><a href="revamp.html" class="">REVamp</a><a href="aura.html" class="">Aura</a><a href="music-studio.html" class="">Music Studio</a><a href="hail-hermes.html" class="">Hail Hermes</a><a href="game-center.html" class="active">Game Center</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Official Hermes Plugin Catalog · Games &amp; Arena</span>
+    <h1>Game Center</h1>
+    <p class="lead">Play chess, go, checkers, connect four, reversi, gomoku, hex, breakthrough, sea battle, blackjack, and slots — solo vs. built-in AI opponents, local multiplayer, your own Hermes model, or opt-in online multiplayer.</p>
+    <div class="install-box">
+      <code>hermes plugins install hermes-gameshelf</code>
+      <button class="btn primary" onclick="copyCmd(this, 'hermes plugins install hermes-gameshelf')">Copy</button>
+      <a class="btn" href="https://github.com/KeyArgo/hermes-game-center" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+  </section>
+
+  <img class="hero-shot" src="https://raw.githubusercontent.com/KeyArgo/hermes-game-center/bd98769be0e1f779ea36331340df2b5252eecf7b/screenshots/game-center-home.png" alt="Game Center screenshot"/>
+
+  <section class="two-col">
+    <div class="panel">
+      <h3>What it does</h3>
+      <ul><li>11+ curated board and card games ready on first run</li><li>Real rules engine and referee that refuses illegal moves from humans or AI</li><li>Play solo vs. 4 computer tiers, local 2-player, or your Hermes model via games_play</li><li>Opt-in online multiplayer lobby and extensible game.json plugin format</li></ul>
+    </div>
+    <div class="panel">
+      <h3>Privacy &amp; trust</h3>
+      <p style="color:var(--ink-muted);margin:0 0 12px">Local play makes zero network calls. Online play is off until you turn it on in the Game Center dock.</p>
+      <p style="margin:0"><strong>Verification:</strong> CI verified<br/><strong>Telemetry:</strong> None (local play offline; online lobby opt-in)</p>
+    </div>
+  </section>
+
+  <h2 class="section-title">More from the InovinLabs Hermes Suite</h2>
+  <section class="grid"><div class="panel">
+  <h3><a href="omniscience.html">Omniscience</a></h3>
+  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">Local LLM tracing, agent observability, and live execution graph for Hermes Agent.</p>
+  <code style="font-size:0.8rem">hermes plugins install omniscience</code>
+</div><div class="panel">
+  <h3><a href="revamp.html">REVamp</a></h3>
+  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">Winamp-style music player for local files, audiobooks, and internet radio in Hermes Desktop.</p>
+  <code style="font-size:0.8rem">hermes plugins install revamp</code>
+</div><div class="panel">
+  <h3><a href="aura.html">Aura</a></h3>
+  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">YouTube video player, direct MP4/WebM film pane, internet radio, and MilkDrop / Butterchurn visualizer.</p>
+  <code style="font-size:0.8rem">hermes plugins install aura</code>
+</div><div class="panel">
+  <h3><a href="music-studio.html">Music Studio</a></h3>
+  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">AI music generator and songwriting studio for Hermes Agent (text-to-music).</p>
+  <code style="font-size:0.8rem">hermes plugins install hermes-music-studio</code>
+</div><div class="panel">
+  <h3><a href="hail-hermes.html">Hail Hermes</a></h3>
+  <p style="color:var(--ink-muted);margin:0 0 10px;font-size:0.9rem">Push-to-talk voice assistant (STT &amp; TTS) for Hermes Desktop and Wear OS smartwatches.</p>
+  <code style="font-size:0.8rem">hermes plugins install hail-hermes</code>
+</div></section>
+</main>
+<footer class="wrap"><a href="index.html">← Back to InovinLabs Hermes Suite</a> · <a href="https://github.com/KeyArgo/hermes-game-center">Source on GitHub</a> · MIT License</footer>
+<script>
+function copyCmd(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const prev = btn.textContent;
+    btn.textContent = "Copied";
+    setTimeout(() => { btn.textContent = prev; }, 1400);
+  });
+}
+</script>
+</body></html>
