@@ -167,7 +167,7 @@ const plugins=[
 ['Hail Hermes','hail-hermes','hail-hermes','#ff7a59','Tools','483 tests','Push to talk on Desktop, with or without a watch. Pair Wear OS or Galaxy Watch over your LAN with four digits. It reconnects automatically after drops.',[29,79,16,9]],
 ['Game Center','game-center','hermes-gameshelf','#5ff0d0','Games','3-OS CI verified','Play 11+ refereed board and card games, from chess and go to blackjack. Face built-in AI, your Hermes model, a local player or an online opponent.',[85,69,19,12]]
 ];
-const command=ids=>'hermes plugins install '+ids.join(' ');
+const command=ids=>ids.map(id=>'hermes plugins install '+id+' --enable').join(' && ');
 const market='https://hermes-agent.nousresearch.com/marketplace/';
 const banners=["banners/omniscience-banner.png","banners/revamp-banner.png","banners/aura-banner.png","banners/music-studio-banner.png","banners/hail-hermes-banner.png","banners/game-center-banner.png"];
 $('.proof').innerHTML=[['6','Catalog plugins'],['3,500+','Automated tests'],['0','Cloud accounts'],['0 bytes','Telemetry'],['MIT','Licensed']].map(([v,l],i)=>`<div class="metric">${icon(i+8)}<div><strong>${v}</strong>${l}</div></div>`).join('');
