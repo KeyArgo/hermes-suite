@@ -26,9 +26,9 @@
     <p class="lead">Dock a film, lecture, or playlist beside your work — or let 140 MilkDrop WebGL presets breathe with your speakers.</p>
     <div class="install-panel">
       <div class="cmd-row">
-        <code>hermes plugins install aura</code>
+        <code>hermes plugins install aura --enable</code>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn primary" onclick="copyCmd(this, 'hermes plugins install aura')">Copy install command</button>
+          <button class="btn primary" onclick="copyCmd(this, 'hermes plugins install aura --enable')">Copy install command</button>
           <a class="btn" href="https://hermes-agent.nousresearch.com/marketplace/aura" target="_blank" rel="noopener">Hermes Marketplace ↗</a>
           <a class="btn" href="https://github.com/KeyArgo/hermes-aura" target="_blank" rel="noopener">View on GitHub ★</a>
         </div>
@@ -69,7 +69,7 @@
     <div class="section-kicker">Inside Aura</div>
     <h2 class="section-title">Real product screenshots</h2>
   </div>
-  <section class="shot-grid"><img src="https://raw.githubusercontent.com/KeyArgo/hermes-aura/6b72d2a32b68cf233cebbd4e65b4c3a6657cc476/assets/visualiser-skylight.jpg" alt="Aura screenshot" loading="lazy"/><img src="https://raw.githubusercontent.com/KeyArgo/hermes-aura/6b72d2a32b68cf233cebbd4e65b4c3a6657cc476/assets/visualiser-spiral-movement.jpg" alt="Aura screenshot" loading="lazy"/></section>
+  <section class="shot-grid"><img src="https://raw.githubusercontent.com/KeyArgo/hermes-aura/d57bd96a0052fa56e96d8198c916ace46e44568e/assets/screenshots/01-aura-movie-player.png" alt="Aura UI screenshot" loading="lazy"/><img src="https://raw.githubusercontent.com/KeyArgo/hermes-aura/d57bd96a0052fa56e96d8198c916ace46e44568e/assets/screenshots/02-aura-poster-library.png" alt="Aura UI screenshot" loading="lazy"/><img src="https://raw.githubusercontent.com/KeyArgo/hermes-aura/d57bd96a0052fa56e96d8198c916ace46e44568e/assets/screenshots/03-aura-living-backdrop.png" alt="Aura UI screenshot" loading="lazy"/></section>
 
   <div class="section-head">
     <div class="section-kicker">InovinLabs Hermes Suite</div>
@@ -84,8 +84,8 @@
     </div>
     <p>Watch your Hermes agent live on an execution map, then scrub back to the exact step where a run broke.</p>
     <div class="cmd-bar">
-      <code>hermes plugins install omniscience</code>
-      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install omniscience')">Copy</button>
+      <code>hermes plugins install omniscience --enable</code>
+      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install omniscience --enable')">Copy</button>
     </div>
   </div>
 </article><article class="card" style="--card-accent:#8ef7c8">
@@ -97,8 +97,8 @@
     </div>
     <p>Classic Winamp inside Hermes Desktop — local music, audiobooks, internet radio, .wsz skins, and MilkDrop.</p>
     <div class="cmd-bar">
-      <code>hermes plugins install revamp</code>
-      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install revamp')">Copy</button>
+      <code>hermes plugins install revamp --enable</code>
+      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install revamp --enable')">Copy</button>
     </div>
   </div>
 </article><article class="card" style="--card-accent:#ff66d9">
@@ -110,8 +110,8 @@
     </div>
     <p>Describe a song. Hermes drafts lyrics and style with you, renders on your own hardware, and checks the take.</p>
     <div class="cmd-bar">
-      <code>hermes plugins install hermes-music-studio</code>
-      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install hermes-music-studio')">Copy</button>
+      <code>hermes plugins install hermes-music-studio --enable</code>
+      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install hermes-music-studio --enable')">Copy</button>
     </div>
   </div>
 </article><article class="card" style="--card-accent:#ff7a59">
@@ -123,8 +123,8 @@
     </div>
     <p>Talk to your Hermes agent out loud — in the Desktop voice panel, or from a Wear OS watch paired in 4 digits.</p>
     <div class="cmd-bar">
-      <code>hermes plugins install hail-hermes</code>
-      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install hail-hermes')">Copy</button>
+      <code>hermes plugins install hail-hermes --enable</code>
+      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install hail-hermes --enable')">Copy</button>
     </div>
   </div>
 </article><article class="card" style="--card-accent:#5ff0d0">
@@ -136,8 +136,8 @@
     </div>
     <p>Eleven real board and card games inside Hermes Desktop — each with its own rules engine and referee.</p>
     <div class="cmd-bar">
-      <code>hermes plugins install hermes-gameshelf</code>
-      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install hermes-gameshelf')">Copy</button>
+      <code>hermes plugins install hermes-gameshelf --enable</code>
+      <button class="btn sm" onclick="copyCmd(this, 'hermes plugins install hermes-gameshelf --enable')">Copy</button>
     </div>
   </div>
 </article></section>
@@ -156,10 +156,10 @@ function copyCmd(btn, text) {
 }
 function selectPack(packId) {
   const cmds = {
-    all: "hermes plugins install omniscience && hermes plugins install revamp && hermes plugins install aura && hermes plugins install hermes-music-studio && hermes plugins install hail-hermes && hermes plugins install hermes-gameshelf",
-    dev: "hermes plugins install omniscience",
-    media: "hermes plugins install revamp && hermes plugins install aura && hermes plugins install hermes-music-studio",
-    voice: "hermes plugins install hail-hermes && hermes plugins install hermes-gameshelf"
+    all: "hermes plugins install omniscience --enable && hermes plugins install revamp --enable && hermes plugins install aura --enable && hermes plugins install hermes-music-studio --enable && hermes plugins install hail-hermes --enable && hermes plugins install hermes-gameshelf --enable",
+    dev: "hermes plugins install omniscience --enable",
+    media: "hermes plugins install revamp --enable && hermes plugins install aura --enable && hermes plugins install hermes-music-studio --enable",
+    voice: "hermes plugins install hail-hermes --enable && hermes plugins install hermes-gameshelf --enable"
   };
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.pack === packId));
   const code = document.getElementById("pack-cmd");
